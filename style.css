@@ -1,0 +1,525 @@
+/* ============================================
+   Forest Notes — Calming jungle scene
+   Soothing, dreamy, slightly magical
+   ============================================ */
+
+/* --- Reset & base --- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Cormorant Garamond", "Georgia", serif;
+  overflow-x: hidden;
+  color: #2c3e2c;
+}
+
+/* --- Full-screen jungle scene --- */
+.jungle-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Soothing gradient sky (dusk/dawn feel) */
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #e8e6e0 0%,
+    #d4e4e8 25%,
+    #b8d4dc 50%,
+    #9ec4c8 75%,
+    #7aacb0 100%
+  );
+  z-index: 1;
+}
+
+/* Layered jungle depth (soft silhouettes) */
+.jungle-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.jungle-layer--back {
+  height: 70%;
+  opacity: 0.35;
+  background-image: linear-gradient(180deg, transparent 30%, rgba(40, 70, 50, 0.4) 70%, rgba(30, 55, 40, 0.6) 100%);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  transform: scale(1.1);
+}
+
+.jungle-layer--mid {
+  height: 75%;
+  opacity: 0.5;
+  background-image: linear-gradient(180deg, transparent 40%, rgba(35, 65, 45, 0.5) 80%, rgba(25, 50, 35, 0.75) 100%);
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+}
+
+.jungle-layer--front {
+  height: 55%;
+  opacity: 0.7;
+  background-image: linear-gradient(180deg, transparent 50%, rgba(30, 55, 38, 0.6) 85%, rgba(20, 42, 28, 0.9) 100%);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+/* --- River --- */
+.river-container {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  max-width: 320px;
+  height: 28%;
+  min-height: 120px;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 15% 15% 0 0;
+}
+
+.river {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(120, 180, 190, 0.5) 0%, rgba(80, 140, 150, 0.7) 50%, rgba(60, 120, 130, 0.85) 100%);
+  animation: river-flow 8s ease-in-out infinite;
+}
+
+.river-shine {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 60%;
+  height: 40%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
+  animation: river-shine 6s ease-in-out infinite;
+}
+
+@keyframes river-flow {
+  0%, 100% { opacity: 0.9; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.02); }
+}
+
+@keyframes river-shine {
+  0% { transform: translateX(0) skewX(-15deg); opacity: 0.4; }
+  50% { transform: translateX(120%) skewX(-15deg); opacity: 0.6; }
+  100% { transform: translateX(0) skewX(-15deg); opacity: 0.4; }
+}
+
+/* --- Branches & birds --- */
+.branches {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.branch {
+  position: absolute;
+  width: 120px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, rgba(60, 45, 35, 0.8), rgba(50, 38, 28, 0.9));
+  border-radius: 4px;
+  transform-origin: left center;
+  animation: branch-sway 6s ease-in-out infinite;
+}
+
+.branch--1 { top: 22%; left: 12%; transform: rotate(-15deg); animation-delay: 0s; }
+.branch--2 { top: 35%; right: 18%; left: auto; transform-origin: right center; transform: rotate(15deg); animation-delay: 1.5s; }
+.branch--3 { top: 28%; left: 50%; transform: translateX(-50%) rotate(-5deg); animation-delay: 0.8s; }
+
+@keyframes branch-sway {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(-12deg); }
+}
+
+.branch--2 { animation-name: branch-sway-2; }
+@keyframes branch-sway-2 {
+  0%, 100% { transform: rotate(15deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.branch--3 { animation-name: branch-sway-3; }
+@keyframes branch-sway-3 {
+  0%, 100% { transform: translateX(-50%) rotate(-5deg); }
+  50% { transform: translateX(-50%) rotate(-2deg); }
+}
+
+/* Bird silhouettes on branches */
+.bird {
+  position: absolute;
+  width: 24px;
+  height: 14px;
+  background: radial-gradient(ellipse 12px 7px at 50% 50%, rgba(40, 35, 30, 0.9), transparent);
+  border-radius: 50%;
+  top: -6px;
+  animation: bird-bob 4s ease-in-out infinite;
+}
+
+.bird--1 { left: 70px; animation-delay: 0s; }
+.bird--2 { right: 75px; left: auto; animation-delay: 1s; }
+
+@keyframes bird-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Ambient drifting leaves (decorative) */
+.ambient-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-leaf {
+  position: absolute;
+  width: 16px;
+  height: 20px;
+  background: linear-gradient(135deg, rgba(70, 110, 70, 0.5), rgba(50, 85, 55, 0.6));
+  border-radius: 50% 0 50% 50%;
+  transform-origin: center center;
+  animation: drift 20s linear infinite;
+}
+
+.ambient-leaf--1 { top: 15%; left: 20%; animation-duration: 22s; animation-delay: 0s; transform: rotate(30deg); }
+.ambient-leaf--2 { top: 25%; right: 25%; animation-duration: 18s; animation-delay: 5s; transform: rotate(-20deg); }
+.ambient-leaf--3 { top: 40%; left: 60%; animation-duration: 25s; animation-delay: 10s; transform: rotate(10deg); }
+
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(30deg); opacity: 0.6; }
+  25% { transform: translate(15px, 80px) rotate(50deg); opacity: 0.8; }
+  50% { transform: translate(-10px, 160px) rotate(20deg); opacity: 0.5; }
+  75% { transform: translate(20px, 240px) rotate(60deg); opacity: 0.7; }
+  100% { transform: translate(0, 320px) rotate(30deg); opacity: 0.6; }
+}
+
+.ambient-leaf--2 { animation-name: drift-2; }
+@keyframes drift-2 {
+  0% { transform: translate(0, 0) rotate(-20deg); opacity: 0.5; }
+  100% { transform: translate(-30px, 300px) rotate(10deg); opacity: 0.6; }
+}
+
+.ambient-leaf--3 { animation-name: drift-3; }
+@keyframes drift-3 {
+  0% { transform: translate(0, 0) rotate(10deg); opacity: 0.6; }
+  100% { transform: translate(20px, 280px) rotate(40deg); opacity: 0.5; }
+}
+
+/* --- Note objects container (user-released notes) --- */
+.notes-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.notes-container > * {
+  pointer-events: auto;
+}
+
+/* Shared note object base */
+.note-obj {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  will-change: transform;
+}
+
+.note-obj:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+  filter: brightness(1.1);
+}
+
+.note-obj:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 4px;
+}
+
+/* Leaf note */
+.note-obj--leaf {
+  width: 28px;
+  height: 34px;
+  background: linear-gradient(145deg, rgba(60, 110, 65, 0.9), rgba(45, 85, 50, 0.95));
+  border-radius: 50% 0 50% 50%;
+  transform-origin: center bottom;
+  animation: leaf-float 5s ease-in-out infinite;
+}
+
+.note-obj--leaf:hover { animation-play-state: paused; }
+
+@keyframes leaf-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-5deg) translateY(0); }
+  50% { transform: translate(-50%, -50%) rotate(5deg) translateY(-4px); }
+}
+
+/* Flower note */
+.note-obj--flower {
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle at 30% 30%, rgba(220, 180, 200, 0.95), rgba(180, 130, 160, 0.9));
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(200, 160, 180, 0.4);
+  animation: flower-glow 4s ease-in-out infinite;
+}
+
+.note-obj--flower:hover { animation-play-state: paused; }
+
+.note-obj--flower { transform: translate(-50%, -50%); }
+.note-obj--flower:hover { transform: translate(-50%, -50%) scale(1.15); }
+
+@keyframes flower-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(200, 160, 180, 0.4); opacity: 1; }
+  50% { box-shadow: 0 0 0 6px rgba(220, 180, 200, 0.3); opacity: 0.95; }
+}
+
+/* Bird note */
+.note-obj--bird {
+  width: 26px;
+  height: 16px;
+  background: radial-gradient(ellipse 13px 8px at 50% 50%, rgba(50, 45, 55, 0.9), transparent);
+  border-radius: 50%;
+  animation: note-bird-bob 3s ease-in-out infinite;
+}
+
+.note-obj--bird:hover { animation-play-state: paused; }
+
+@keyframes note-bird-bob {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-5px); }
+}
+
+/* --- Note input card --- */
+.note-card {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(92%, 380px);
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 252, 248, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(40, 60, 50, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+}
+
+.note-card__title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2c3e2c;
+  letter-spacing: 0.02em;
+}
+
+.note-card__hint {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: #5a6b5a;
+  line-height: 1.35;
+}
+
+.note-card__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(90, 110, 90, 0.25);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #2c3e2c;
+  background: rgba(255, 255, 255, 0.7);
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.note-card__input::placeholder {
+  color: #8a9a8a;
+}
+
+.note-card__input:focus {
+  outline: none;
+  border-color: rgba(90, 130, 100, 0.5);
+  box-shadow: 0 0 0 3px rgba(90, 130, 100, 0.15);
+}
+
+.note-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.note-card__count {
+  font-size: 0.8rem;
+  color: #7a8a7a;
+}
+
+.note-card__btn {
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(145deg, #5a8a6a, #4a7a5a);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.note-card__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(60, 100, 70, 0.35);
+}
+
+.note-card__btn:active {
+  transform: translateY(0);
+}
+
+.note-card__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Sound toggle --- */
+.sound-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(40, 60, 50, 0.12);
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: #4a6a5a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.sound-toggle:hover {
+  background: rgba(255, 252, 248, 1);
+  transform: scale(1.05);
+}
+
+.sound-toggle__icon--off { display: none; }
+.sound-toggle.is-muted .sound-toggle__icon--on { display: none; }
+.sound-toggle.is-muted .sound-toggle__icon--off { display: block; }
+
+/* --- Modal --- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 45, 35, 0.4);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: rgba(255, 252, 248, 0.98);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(30, 50, 40, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.modal.is-open .modal__content {
+  transform: scale(1);
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(90, 110, 90, 0.12);
+  color: #4a5a4a;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal__close:hover {
+  background: rgba(90, 110, 90, 0.2);
+}
+
+.modal__title {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e2c;
+}
+
+.modal__text {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #3a4a3a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .note-card {
+    bottom: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .note-card__title { font-size: 1.2rem; }
+  .note-card__hint { font-size: 0.85rem; }
+
+  .branch--1, .branch--2, .branch--3 { width: 80px; }
+  .bird--1 { left: 50px; }
+  .bird--2 { right: 55px; }
+
+  .river-container { width: 55%; min-height: 100px; }
+
+  .sound-toggle { top: 0.75rem; right: 0.75rem; width: 40px; height: 40px; }
+}
