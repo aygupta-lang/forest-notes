@@ -3,78 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forest Notes — Release your thoughts into the jungle</title>
+  <title>Forest Notes — Release a note</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Full-screen jungle scene -->
-  <main class="jungle-scene" id="jungleScene">
-    <!-- Gradient sky -->
-    <div class="sky"></div>
-
-    <!-- Layered jungle background (depth) -->
-    <div class="jungle-layer jungle-layer--back"></div>
-    <div class="jungle-layer jungle-layer--mid"></div>
-
-    <!-- Flowing river -->
-    <div class="river-container">
-      <div class="river"></div>
-      <div class="river-shine"></div>
-    </div>
-
-    <!-- Branches with birds -->
-    <div class="branches">
-      <div class="branch branch--1">
-        <div class="bird bird--1" aria-hidden="true"></div>
+  <div class="scene-wrapper">
+    <header class="header-overlay" aria-label="Introduction">
+      <div class="header-overlay__backing" aria-hidden="true"></div>
+      <div class="header-overlay__content">
+        <span class="header-overlay__eyebrow">Forest Notes</span>
+        <h1 class="header-overlay__headline">Leave a quiet note in the wild.</h1>
+        <p class="header-overlay__supporting">A small thought can drift through the forest until someone finds it.</p>
       </div>
-      <div class="branch branch--2">
-        <div class="bird bird--2" aria-hidden="true"></div>
+      <button type="button" class="sound-toggle is-muted" id="soundToggle" aria-label="Toggle ambient sound">
+        <span class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true">♪</span>
+        <span class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true">⊘</span>
+        <span class="sound-toggle__label">Ambient sound</span>
+      </button>
+    </header>
+  <main class="scene" id="forestScene">
+    <!-- 1. Background layer -->
+    <div class="bg" aria-hidden="true"></div>
+
+    <!-- 2. Atmosphere layer -->
+    <div class="atmosphere" aria-hidden="true">
+      <span class="particle particle--1"></span>
+      <span class="particle particle--2"></span>
+      <span class="particle particle--3"></span>
+      <span class="particle particle--4"></span>
+      <span class="particle particle--5"></span>
+      <div class="drift-leaf drift-leaf--1"></div>
+      <div class="drift-leaf drift-leaf--2"></div>
+      <div class="drift-leaf drift-leaf--3"></div>
+      <div class="mist"></div>
+      <!-- Visual rain: soft falling streaks -->
+      <div class="rain" aria-hidden="true">
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
+        <span class="rain__drop"></span>
       </div>
-      <div class="branch branch--3"></div>
     </div>
 
-    <!-- Ambient drifting leaves (decorative) -->
-    <div class="ambient-leaves">
-      <div class="ambient-leaf ambient-leaf--1"></div>
-      <div class="ambient-leaf ambient-leaf--2"></div>
-      <div class="ambient-leaf ambient-leaf--3"></div>
-    </div>
-
-    <!-- Container for user-released notes (leaves, flowers, birds) -->
+    <!-- 3. Note objects layer -->
     <div class="notes-container" id="notesContainer"></div>
-
-    <!-- Foreground jungle layer -->
-    <div class="jungle-layer jungle-layer--front"></div>
   </main>
+  </div>
 
-  <!-- Note input card -->
-  <aside class="note-card" aria-label="Write a note">
-    <h2 class="note-card__title">Release a note</h2>
-    <p class="note-card__hint">Write something short. It will become part of the forest.</p>
-    <textarea
-      class="note-card__input"
-      id="noteInput"
-      placeholder="Your note..."
-      maxlength="140"
-      rows="3"
-      aria-label="Note text"
-    ></textarea>
-    <div class="note-card__footer">
-      <span class="note-card__count" id="charCount">0 / 140</span>
-      <button type="button" class="note-card__btn" id="releaseBtn">Release note</button>
+  <!-- 4. Input card layer -->
+  <aside class="card" aria-label="Write a note">
+    <div class="card__inner">
+      <h2 class="card__title">Release a note</h2>
+      <p class="card__subtitle">Leave something small for someone else to find.</p>
+      <textarea
+        class="card__input"
+        id="noteInput"
+        placeholder="Write a thought, wish, or whisper..."
+        maxlength="140"
+        rows="3"
+        aria-label="Note text"
+      ></textarea>
+      <div class="card__footer">
+        <span class="card__count" id="charCount">0 / 140</span>
+        <button type="button" class="card__btn" id="releaseBtn">Release note</button>
+      </div>
+      <button type="button" class="card__clear" id="clearAllBtn">Clear all notes</button>
     </div>
   </aside>
 
-  <!-- Sound toggle -->
-  <button type="button" class="sound-toggle" id="soundToggle" aria-label="Toggle ambient sound">
-    <span class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true">♪</span>
-    <span class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true">⊘</span>
-  </button>
-
-  <!-- Modal for reading a note -->
+  <!-- 5. Modal layer -->
   <div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal__backdrop" id="modalBackdrop"></div>
     <div class="modal__content">
