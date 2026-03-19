@@ -6,24 +6,26 @@
   <title>Forest Notes — Release a note</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Quicksand:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="scene-wrapper">
-    <header class="header-overlay" aria-label="Introduction">
-      <div class="header-overlay__backing" aria-hidden="true"></div>
-      <div class="header-overlay__content">
-        <span class="header-overlay__eyebrow">Forest Notes</span>
-        <h1 class="header-overlay__headline">Leave a quiet note in the wild.</h1>
-        <p class="header-overlay__supporting">A small thought can drift through the forest until someone finds it.</p>
+  <section class="intro" aria-label="Introduction">
+    <div class="intro__inner">
+      <div class="intro__content">
+        <span class="intro__label">Forest Notes</span>
+        <h1 class="intro__heading">Send a whisper into the woods</h1>
+        <p class="intro__supporting">A note can rest among the leaves until the right person stumbles upon it.</p>
       </div>
       <button type="button" class="sound-toggle is-muted" id="soundToggle" aria-label="Toggle ambient sound">
         <span class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true">♪</span>
         <span class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true">⊘</span>
         <span class="sound-toggle__label">Ambient sound</span>
       </button>
-    </header>
+    </div>
+  </section>
+
+  <div class="scene-wrapper">
   <main class="scene" id="forestScene">
     <!-- 1. Background layer -->
     <div class="bg" aria-hidden="true"></div>
@@ -38,6 +40,11 @@
       <div class="drift-leaf drift-leaf--1"></div>
       <div class="drift-leaf drift-leaf--2"></div>
       <div class="drift-leaf drift-leaf--3"></div>
+      <div class="drift-leaf drift-leaf--4"></div>
+      <div class="drift-leaf drift-leaf--5"></div>
+      <div class="drift-leaf drift-leaf--6"></div>
+      <div class="drift-leaf drift-leaf--7"></div>
+      <div class="drift-leaf drift-leaf--8"></div>
       <div class="mist"></div>
       <!-- Visual rain: soft falling streaks -->
       <div class="rain" aria-hidden="true">
@@ -69,24 +76,22 @@
   </main>
   </div>
 
-  <!-- 4. Input card layer -->
-  <aside class="card" aria-label="Write a note">
-    <div class="card__inner">
-      <h2 class="card__title">Release a note</h2>
-      <p class="card__subtitle">Leave something small for someone else to find.</p>
-      <textarea
-        class="card__input"
+  <!-- 4. Note input: compact pill bar -->
+  <aside class="note-bar" aria-label="Write a note">
+    <div class="note-bar__pill">
+      <input
+        type="text"
+        class="note-bar__input"
         id="noteInput"
-        placeholder="Write a thought, wish, or whisper..."
+        placeholder="Write a quiet thought..."
         maxlength="140"
-        rows="3"
         aria-label="Note text"
-      ></textarea>
-      <div class="card__footer">
-        <span class="card__count" id="charCount">0 / 140</span>
-        <button type="button" class="card__btn" id="releaseBtn">Release note</button>
-      </div>
-      <button type="button" class="card__clear" id="clearAllBtn">Clear all notes</button>
+      />
+      <button type="button" class="note-bar__btn" id="releaseBtn">Release</button>
+    </div>
+    <div class="note-bar__meta">
+      <span class="note-bar__count" id="charCount">0 / 140</span>
+      <button type="button" class="note-bar__clear" id="clearAllBtn">Clear all notes</button>
     </div>
   </aside>
 
@@ -99,7 +104,7 @@
       <p class="modal__text" id="modalText"></p>
     </div>
   </div>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>

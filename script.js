@@ -2,7 +2,10 @@
  * Forest Notes — Release a note into the forest
  * Asset-based visuals; notes in localStorage; ambient sound via Web Audio API only.
  */
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_OR_ANON_KEY_HERE";
 
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 (function () {
   'use strict';
 
@@ -175,6 +178,14 @@
     };
     notes.push(note);
     saveNotes();
+    var lastEl = notesContainer.lastElementChild;
+    if (lastEl) {
+      lastEl.classList.add('note-obj--enter');
+      lastEl.addEventListener('animationend', function removeEnter() {
+        lastEl.classList.remove('note-obj--enter');
+        lastEl.removeEventListener('animationend', removeEnter);
+      });
+    }
     noteInput.value = '';
     updateCharCount();
     releaseBtn.disabled = true;
@@ -459,3 +470,84 @@
   updateCharCount();
   soundToggle.classList.add('is-muted');
 })();
+async function dbCreateNote(body, visualType) {
+  const { data, error } = await supabase
+    .from("notes")
+    .insert([{ body, visual_type: visualType }])
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Create note failed:", error);
+    throw error;
+  }
+
+  return data;
+}
+
+async function dbLoadNotes() {
+  const now = new Date().toISOString();
+
+  const { data, error } = await supabase
+    .from("notes")
+    .select("id, visual_type, created_at")
+    .gt("expires_at", now);
+
+  if (error) {
+    console.error("Load notes failed:", error);
+    return [];
+  }
+
+  return data || [];
+}
+
+async function dbOpenNote(noteId) {
+  const { data, error } = await supabase.rpc("open_note", {
+    note_id: noteId
+  });
+
+  if (error) {
+    console.error("Open note failed:", error);
+    return null;
+  }
+
+  if (!data || data.length === 0) {
+    return null;
+  }
+
+  return data[0];
+}
+const visualTypes = ["flower1", "flower2" , "image5", "image7", "image8", "image9", "image10", "image11"];
+const visualType =
+  visualTypes[Math.floor(Math.random() * visualTypes.length)];
+
+await dbCreateNote(noteText, visualType);
+const notes = await dbLoadNotes();
+renderNotes(notes);
+
+const notes = await dbLoadNotes();
+renderNotes(notes);
+
+const opened = await dbOpenNote(noteId);
+
+if (!opened) {
+  alert("This note was already opened or has expired.");
+  const freshNotes = await dbLoadNotes();
+  renderNotes(freshNotes);
+  return;
+}
+
+showNoteModal(opened.body);
+const freshNotes = await dbLoadNotes();
+renderNotes(freshNotes);
+
+const noteAssetMap = {
+  flower1: "./assets/flower-note1.svg",
+  flower2: "./assets/flower-note2.svg",
+  image5: "./assets/image 5.svg",
+  image7: "./assets/image 7.svg",
+  image8: "./assets/image 8.svg",
+  image9: "./assets/image 9.svg",
+  image10: "./assets/image 10.svg",
+  image11: "./assets/image 11.svg"
+};
