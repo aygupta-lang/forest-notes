@@ -10,112 +10,96 @@ body {
   min-height: 100vh;
   font-family: "Cormorant Garamond", Georgia, serif;
   overflow-x: hidden;
-  color: #2d302c;
+  color: #1b1b1b;
   display: flex;
   flex-direction: column;
-  background: #e8ebe8;
+  background: #f7f6f2;
 }
 
-/* Scene in a rounded container */
-.scene-wrapper {
-  flex: 1;
-  min-height: 0;
-  margin: 0 1.25rem 1.25rem;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 4px 24px rgba(20, 28, 25, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.06);
-  position: relative;
+/* ---------- Intro: storybook section above the artwork ---------- */
+.intro {
+  flex-shrink: 0;
+  background: #f7f6f2;
+  padding: 2.5rem 1.75rem 2.25rem;
+  border-bottom: 1px solid rgba(27, 27, 27, 0.08);
 }
 
-/* ---------- Header overlay: elegant editorial on the forest ---------- */
-.header-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 4;
+.intro__inner {
+  max-width: 56rem;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.25rem;
-  padding: 1.5rem 1.75rem;
-  pointer-events: none;
+  gap: 2rem;
 }
 
-.header-overlay > * {
-  pointer-events: auto;
+.intro__content {
+  max-width: 32rem;
+  text-align: left;
 }
 
-/* Subtle gradient fade for readability over the artwork */
-.header-overlay__backing {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  min-height: 140%;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 32, 28, 0.42) 0%,
-    rgba(22, 32, 28, 0.18) 35%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: -1;
-}
-
-.header-overlay__content {
-  max-width: 28rem;
-}
-
-.header-overlay__eyebrow {
+.intro__label {
   display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.7rem;
-  font-weight: 500;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255, 252, 248, 0.7);
-  margin-bottom: 0.35rem;
+  color: #1b1b1b;
+  margin-bottom: 0.75rem;
 }
 
-.header-overlay__headline {
-  margin: 0 0 0.5rem 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(1.5rem, 4vw, 1.95rem);
-  font-weight: 600;
+.intro__heading {
+  margin: 0 0 0.85rem 0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 400;
+  font-style: italic;
   line-height: 1.25;
-  letter-spacing: 0.02em;
-  color: rgba(255, 252, 248, 0.98);
+  letter-spacing: -0.02em;
+  color: #1b1b1b;
+  text-align: left;
 }
 
-.header-overlay__supporting {
+.intro__supporting {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
   font-weight: 400;
   line-height: 1.55;
-  color: rgba(255, 252, 248, 0.82);
+  color: #1b1b1b;
+  text-align: left;
 }
 
-/* Sound toggle: aligned with header, soft and integrated */
-.header-overlay .sound-toggle {
-  align-self: flex-start;
-  padding: 0.5rem 0.9rem;
-  background: rgba(255, 252, 248, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 252, 248, 0.2);
-  color: rgba(255, 252, 248, 0.92);
-  font-size: 0.8rem;
-  box-shadow: none;
+/* Sound toggle: right-aligned, part of the intro block */
+.intro .sound-toggle {
+  flex-shrink: 0;
+  padding: 0.5rem 0.95rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(60, 70, 62, 0.12);
+  color: #3a4538;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(30, 35, 30, 0.06);
 }
 
-.header-overlay .sound-toggle:hover {
-  background: rgba(255, 252, 248, 0.18);
-  border-color: rgba(255, 252, 248, 0.28);
-  color: rgba(255, 252, 248, 0.98);
+.intro .sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(60, 70, 62, 0.18);
+}
+
+/* Scene in a rounded container (forest artwork card) */
+.scene-wrapper {
+  flex: 1;
+  min-height: 0;
+  margin: 1.25rem 1.25rem 1.5rem;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(20, 28, 25, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  position: relative;
 }
 
 .scene {
@@ -193,6 +177,11 @@ body {
 .drift-leaf--1 { left: 8%; top: 18%; animation-duration: 36s; animation-delay: 0s; }
 .drift-leaf--2 { left: 55%; top: 22%; animation-duration: 30s; animation-delay: 8s; }
 .drift-leaf--3 { left: 82%; top: 14%; animation-duration: 34s; animation-delay: 4s; }
+.drift-leaf--4 { left: 22%; top: 8%; animation-duration: 38s; animation-delay: 2s; }
+.drift-leaf--5 { left: 42%; top: 12%; animation-duration: 32s; animation-delay: 11s; }
+.drift-leaf--6 { left: 68%; top: 20%; animation-duration: 35s; animation-delay: 5s; }
+.drift-leaf--7 { left: 15%; top: 25%; animation-duration: 40s; animation-delay: 7s; }
+.drift-leaf--8 { left: 90%; top: 10%; animation-duration: 28s; animation-delay: 3s; }
 
 @keyframes drift {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 0.35; }
@@ -337,122 +326,118 @@ body {
   50% { transform: translate(-50%, -50%) translateY(-3px) scale(1.03); }
 }
 
-/* ---------- 4. Input card layer ---------- */
-.card {
+/* Microanimation when a new note is added */
+.note-obj--enter {
+  animation: note-enter 0.5s ease-out both;
+}
+
+@keyframes note-enter {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  65% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- 4. Note input: compact pill bar (glass, single line) ---------- */
+.note-bar {
   position: fixed;
-  bottom: 8%;
+  bottom: 7%;
   left: 50%;
-  transform: translateX(calc(-50% - 2%));
+  transform: translateX(-50%);
   z-index: 10;
-  width: min(88%, 340px);
-  padding: 0;
-  border-radius: 20px;
-  background: rgba(255, 252, 248, 0.18);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.28),
-    0 8px 32px rgba(20, 28, 35, 0.15);
+  width: min(92%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.card__inner {
-  padding: 1.35rem 1.5rem;
-}
-
-.card__title {
-  margin: 0 0 0.25rem 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1e2420;
-  letter-spacing: 0.01em;
-}
-
-.card__subtitle {
-  margin: 0 0 1rem 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #4a554a;
-  line-height: 1.45;
-}
-
-.card__input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  margin-bottom: 0.75rem;
-  border: 1px solid rgba(80, 95, 90, 0.2);
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: #1e2420;
-  background: rgba(255, 255, 255, 0.4);
-  resize: none;
-  transition: border-color 0.2s, background 0.2s;
-}
-
-.card__input::placeholder {
-  color: #6a756a;
-}
-
-.card__input:focus {
-  outline: none;
-  border-color: rgba(70, 100, 90, 0.35);
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.card__footer {
+.note-bar__pill {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  width: 100%;
+  height: 48px;
+  padding: 0 6px 0 1.25rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 16px rgba(20, 28, 25, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-.card__count {
-  font-size: 0.75rem;
-  color: #5a655a;
-}
-
-.card__btn {
-  padding: 0.55rem 1.1rem;
+.note-bar__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 0.75rem 0 0;
   border: none;
-  border-radius: 12px;
-  font-family: inherit;
+  background: none;
+  font-family: "Itim", cursive;
+  font-size: 0.98rem;
+  color: #1e2420;
+}
+
+.note-bar__input::placeholder {
+  color: #6a756a;
+  font-family: "Itim", cursive;
+}
+
+.note-bar__input:focus {
+  outline: none;
+}
+
+.note-bar__btn {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 999px;
+  font-family: "Quicksand", sans-serif;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #fff;
-  background: linear-gradient(165deg, #4a6b58, #3d5c4a);
-  box-shadow: 0 2px 10px rgba(45, 70, 55, 0.25);
+  background: #5a7264;
   cursor: pointer;
-  transition: box-shadow 0.2s;
+  transition: background 0.2s, opacity 0.2s;
 }
 
-.card__btn:hover:not(:disabled) {
-  box-shadow: 0 3px 14px rgba(45, 70, 55, 0.35);
+.note-bar__btn:hover:not(:disabled) {
+  background: #4d6356;
 }
 
-.card__btn:disabled {
+.note-bar__btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.card__clear {
-  display: block;
-  width: 100%;
-  margin-top: 0.75rem;
-  padding: 0.4rem 0;
+.note-bar__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.note-bar__count {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  color: rgba(255, 252, 248, 0.65);
+}
+
+.note-bar__clear {
+  padding: 0;
   border: none;
   background: none;
-  font-family: inherit;
-  font-size: 0.75rem;
-  color: #6a756a;
+  font-family: "Itim", cursive;
+  font-size: 0.72rem;
+  color: rgba(255, 252, 248, 0.6);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.2s;
 }
 
-.card__clear:hover {
-  color: #4a554a;
+.note-bar__clear:hover {
+  color: rgba(255, 252, 248, 0.9);
 }
 
 /* ---------- 5. Modal layer ---------- */
@@ -525,15 +510,16 @@ body {
 
 .modal__title {
   margin: 0 0 1rem 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.25rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.35rem;
   font-weight: 600;
   color: #1e2420;
 }
 
 .modal__text {
   margin: 0;
-  font-size: 1.05rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.08rem;
   line-height: 1.65;
   color: #2d352d;
   white-space: pre-wrap;
@@ -542,18 +528,17 @@ body {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 600px) {
-  .card {
+  .note-bar {
     bottom: 6%;
-    width: min(92%, 320px);
-    transform: translateX(-50%);
+    width: min(96%, 360px);
   }
-  .card__inner {
-    padding: 1.1rem 1.25rem;
+  .note-bar__pill {
+    height: 44px;
+    padding: 0 5px 0 1rem;
   }
-  .card__title {
-    font-size: 1.1rem;
-  }
-  .card__subtitle {
+  .note-bar__btn {
+    height: 32px;
+    padding: 0 0.95rem;
     font-size: 0.82rem;
   }
   .note-obj--flower1,
@@ -567,10 +552,11 @@ body {
     width: 44px;
     height: 44px;
   }
-  .header-overlay { padding: 1.15rem 1.25rem; }
-  .header-overlay__headline { font-size: 1.45rem; }
-  .header-overlay__supporting { font-size: 0.9rem; }
-  .header-overlay .sound-toggle { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+  .intro { padding: 1.75rem 1.25rem 1.5rem; }
+  .intro__inner { gap: 1.5rem; }
+  .intro__heading { font-size: 1.65rem; }
+  .intro__supporting { font-size: 1rem; }
+  .intro .sound-toggle { padding: 0.45rem 0.75rem; font-size: 0.78rem; }
   .sound-toggle__label { display: none; }
 }
 
@@ -585,8 +571,9 @@ body {
   background: rgba(255, 252, 248, 0.9);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(20, 28, 35, 0.08);
   color: #2d382d;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Quicksand", sans-serif;
   font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, box-shadow 0.2s;
 }
